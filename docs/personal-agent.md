@@ -325,3 +325,51 @@ go build ./cmd/personal-agent
 These checks require the declared Go toolchain. Unit tests use test doubles
 and the test-only repository helper, not production credentials or business
 data.
+
+## Core technology notes and iteration guidance
+
+This section separates the current implementation from recommended next steps. It is intended as a technical design record for future iterations and as a guide to explaining the system's core decisions.
+
+### Agent incubation lifecycle
+
+The current service generates role definitions and a dependency graph for each request. It runs each Agent with bounded context and registered tools, pauses for user confirmation before writes, and can save the resulting definitions and graph as a reusable SOP. Reuse starts a fresh task with current input and business facts; it does not continue the old task's conversation.
+
+A useful way to explain this design is as a controlled lifecycle:
+
+1. **Discover:** read the request, authorized capabilities and relevant context.
+2. **Plan:** generate a structured proposal containing roles, dependencies, expected outputs and any unresolved questions.
+3. **Validate:** check role/tool assignments, graph shape, required tool receipts, scope and resource limits.
+4. **Review:** present a versioned proposal and require confirmation tied to its revision and hash.
+5. **Execute:** run ready graph nodes with isolated Agent context; gate writes on confirmed approval and host-side authorization.
+6. **Learn:** save a reviewed SOP snapshot, then measure its reuse quality before promoting changes to a shared catalog.
+
+For future “incubation” work, treat generated role definitions as candidates, not trusted executable code. Add explicit provenance (originating request/SOP version), schema and policy validation, bounded tool permissions, evaluation results, and a human review/promotion step before shared reuse. Keep task-specific facts out of reusable role instructions unless they are deliberately generalized and reviewed. Version the role set and graph together so a run can be reproduced against the exact proposal it confirmed.
+
+### RAG design recommendation
+
+RAG is not currently a built-in service capability. If knowledge retrieval is added, keep the host backend as the owner of source access, ACLs, ingestion and business truth; expose retrieval through a registered read-only gateway tool. This preserves the existing trust boundary and lets the host filter results for the authenticated actor and project before they reach the model.
+
+A practical first version can use MySQL for document metadata, source identity, tenant/project scope, ACL attributes, content hashes, chunk versions and ingestion status, with full-text search and/or a separately operated vector index for candidate retrieval. Store chunk text only where the host's retention policy permits it. Use hybrid retrieval (keyword plus vector), apply authorization filters before returning candidates, then rerank a small authorized set. Return source IDs, titles, stable locations and quoted evidence spans alongside text so the Agent can cite evidence and the UI can show provenance. Do not rely on prompt instructions to enforce access control.
+
+Keep ingestion idempotent: identify a source by a stable host key and content/version hash, replace or retire stale chunks atomically, and make deletion propagate to every index. Track embedding model/version and chunking configuration so re-embedding can be scheduled and compared. Evaluate retrieval separately from answer quality using a representative, permission-aware query set; measure recall@k, citation correctness, freshness and unauthorized-result rate. Start with a small corpus and read-only use cases before enabling retrieved knowledge to influence writes.
+
+### Database and persistence guidance
+
+MySQL is the production system of record for tasks, events and SOP definitions. Keep durable workflow state, revisions, approvals, tool-call receipts and execution outcomes relational and queryable. Use transactions for state transitions that must agree (for example, revision/hash validation and transition to confirmed), unique constraints for idempotency keys, and explicit indexes for the actor/project/status/time access patterns. Keep external business writes in the host system and use its conditional updates/read-back semantics; a local task transaction cannot make a remote side effect atomic.
+
+If RAG is introduced, choose the retrieval store based on measured corpus size, latency, filtering and operations needs rather than adding a vector database by default. A MySQL-backed first stage may be enough for metadata and keyword search; a vector extension or dedicated vector service can be added behind a retrieval adapter when recall or latency measurements justify it. Treat the vector index as derived data, rebuildable from authorized source records, never as the authority for ACLs or business facts. Record schema changes as manual ordered SQL migrations under `migrations/`; production startup remains limited to incremental missing-schema DDL and must not seed or rewrite business data.
+
+For scale beyond the current single-instance MVP, move background execution to a durable queue/lease model with bounded retries, explicit deduplication and recovery of uncertain side effects. Before doing so, define state-transition ownership and idempotency at both the task layer and each host tool boundary. Never infer that a timed-out write failed; reconcile by reading the host system before retrying.
+
+### Interview discussion path
+
+A concise technical walkthrough can follow this sequence:
+
+- **Why a headless service:** separate orchestration from the host's UI, identity, business data and model gateway, so deployments can reuse the agent lifecycle without importing one business application's assumptions.
+- **How agents are created safely:** generate structured roles and a dependency graph dynamically, validate against a fixed tool registry, isolate invocation context, and require version-bound confirmation for writes.
+- **How execution remains observable:** persist task revisions and events, expose complete snapshots over SSE, and distinguish accepted progress from authoritative tool receipts and read-back results.
+- **How SOP reuse differs from replay:** reuse reviewed role/graph definitions while supplying fresh task input and facts, avoiding stale conversation state.
+- **How knowledge retrieval could fit:** keep source authorization and retrieval in the host, expose evidence through a read-only capability, cite provenance, and evaluate retrieval before allowing it to affect actions.
+- **What remains an MVP trade-off:** one service instance, restart recovery that marks interrupted work failed, no automatic replay of uncertain writes, and no built-in RAG or durable multi-worker scheduler.
+
+When describing future work, label it as a proposal and explain the measured trigger for adopting it (for example, corpus size, retrieval quality, task throughput or recovery requirements), rather than implying it is already implemented.
