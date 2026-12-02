@@ -9,6 +9,11 @@ confirmation and reusable SOP snapshots.
 The service uses the existing MySQL repository. It does not start Studio,
 coding CLIs, Docker sandboxes or the software delivery integrations.
 
+See the [current sequence diagrams](sequence-diagrams.md) for the task and
+gateway call flow, the [demo recordings](demo/README.md) for the complete
+scenario, and the [discussion diagram archive](discussion-diagrams.md) for
+earlier designs and the superseded polling flow.
+
 ## Responsibilities
 
 | Component | Owns |

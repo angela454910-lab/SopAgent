@@ -1,0 +1,37 @@
+{
+  "recordedOn": "2026-11-19",
+  "description": "真实模型驱动动态子 Agent、人工确认、SOP 保存与新任务复用；商品操作使用模拟后台。",
+  "recordedVersion": "SSE 改造前；当前 HTTP 交互见 ../sequence-diagrams.md。",
+  "model": "qwen4-max",
+  "width": 1440,
+  "height": 1000,
+  "files": [
+    {
+      "path": "sop-agent-real-model.mp4",
+      "description": "带字幕的演示成片",
+      "durationSeconds": 113.2,
+      "bytes": 2095275,
+      "sha256": "a1e5a357f702432a04797451ab9073512ac1b4b2105d3407b133698143dc5c98",
+      "modelWaitSpeed": 6
+    },
+    {
+      "path": "sop-agent-real-model-full.mp4",
+      "description": "完整浏览器录屏的等时长 MP4 转码版",
+      "durationSeconds": 310.72,
+      "bytes": 5101814,
+      "sha256": "5ab646e661728991b08f8092e30f32392556e1c47b934f22e46fb9fdb53bee86",
+      "modelWaitSpeed": 1,
+      "codec": "H.264",
+      "pixelFormat": "yuv420p",
+      "framesPerSecond": 25,
+      "frameCount": 7768,
+      "transcoding": "保留全部画面、帧数与原始时间戳，无加速或裁剪",
+      "source": {
+        "format": "WebM (VP9)",
+        "bytes": 32992583,
+        "sha256": "89888602166b8d3adb59e66a0cd891a91aba0f5fc332a17c90db2b1e878ffa72",
+        "storedInRepository": false
+      }
+    }
+  ]
+}

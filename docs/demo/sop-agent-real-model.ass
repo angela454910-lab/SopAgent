@@ -1,0 +1,30 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 1000
+ScaledBorderAndShadow: yes
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Banner,PingFang SC,20,&H00FFFFFF,&H000000FF,&H80302119,&H80302119,0,0,0,0,100,100,0,0,3,7,0,7,16,16,14,1
+Style: Caption,PingFang SC,27,&H00FFFFFF,&H000000FF,&H70221A14,&H70221A14,-1,0,0,0,100,100,0,0,3,8,0,2,35,35,30,1
+Style: Speed,PingFang SC,20,&H00FFFFFF,&H000000FF,&H804B3320,&H804B3320,0,0,0,0,100,100,0,0,3,6,0,9,16,16,14,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:01:53.18,Banner,,0,0,0,,真实模型 qwen4-max · 商品模拟后台 · 模型等待片段加速
+Dialogue: 1,0:00:03.13,0:00:08.13,Caption,,0,0,0,,真实模型演示：第一次提出需求，由 Planner 创建团队
+Dialogue: 1,0:00:12.77,0:00:17.77,Caption,,0,0,0,,第一次真实模型分析
+Dialogue: 1,0:00:32.35,0:00:37.35,Caption,,0,0,0,,用户核对并确认第一次变更清单
+Dialogue: 1,0:00:41.64,0:00:46.64,Caption,,0,0,0,,确认后执行与读回验收
+Dialogue: 1,0:01:02.83,0:01:07.83,Caption,,0,0,0,,首次执行完成：角色定义和流程已保存为 SOP
+Dialogue: 1,0:01:10.07,0:01:14.06,Caption,,0,0,0,,第二次任务：加载已保存的 SOP，使用新的区域和商品清单
+Dialogue: 1,0:01:14.16,0:01:19.16,Caption,,0,0,0,,复用同一 SOP，处理新的输入
+Dialogue: 1,0:01:24.88,0:01:29.88,Caption,,0,0,0,,用户核对并确认第二次变更清单
+Dialogue: 1,0:01:34.14,0:01:39.14,Caption,,0,0,0,,第二次确认后执行与读回
+Dialogue: 1,0:01:46.18,0:01:51.18,Caption,,0,0,0,,第二次执行完成：同一 SOP，新执行实例与新变更回执
+Dialogue: 1,0:00:15.77,0:00:29.35,Speed,,0,0,0,,模型等待 ×6
+Dialogue: 1,0:00:44.64,0:00:59.82,Speed,,0,0,0,,模型等待 ×6
+Dialogue: 1,0:01:17.16,0:01:21.87,Speed,,0,0,0,,模型等待 ×6
+Dialogue: 1,0:01:37.14,0:01:43.18,Speed,,0,0,0,,模型等待 ×6

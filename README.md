@@ -4,6 +4,8 @@ SopAgent 为业务应用提供通用的 Agent 与 SOP 编排服务。应用提�
 
 当前 Demo 接入 `data-agent-chat`：用户在 `/sop` 页面提交商品上下架需求与 Excel / CSV，查看动态团队、确认变更单，并在下一次任务中复用 SOP。
 
+[演示视频与完整录屏](docs/demo/README.md) · [当前交互时序图](docs/sequence-diagrams.md) · [历史讨论图归档](docs/discussion-diagrams.md)
+
 ## 架构与职责
 
 ```mermaid
@@ -290,7 +292,7 @@ flowchart TD
 
 已录制的验证场景中，首次处理华南 2 项商品变更，第二次使用同一 SOP 处理华东 1 项新变更；两次均完成真实模型调用、用户确认、模拟后台执行和读回验收。
 
-本机演示视频生成在 `.local/demo/sop-agent-real-model.mp4`，验证摘要在 `.local/demo/verification.json`；这些本地产物与 `local.env` 一同被 Git 忽略。
+演示成片、完整录屏的 MP4 转码版、字幕和视频校验值已收录到 [视频目录](docs/demo/README.md)。视频录于 SSE 改造前，当前创建、确认与恢复流程见 [交互时序图](docs/sequence-diagrams.md)；前期讨论中的架构、流程和旧版轮询时序见 [历史图归档](docs/discussion-diagrams.md)。
 
 ---
 
